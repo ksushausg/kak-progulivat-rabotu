@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как правильно прогуливать работу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #000000;
+  --acid: #C8FF00;
+  --pink: #FF1F8E;
+  --pink-soft: #F5A3C7;
+  --paper: #FFFFFF;
+  --display: "Unbounded", "Arial Black", Impact, sans-serif;
+  --body: "Golos Text", "Segoe UI", Roboto, Arial, sans-serif;
+  --measure: 34rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.6; overflow-x: hidden; }
+svg { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--pink); outline-offset: 4px; }
+
+/* sticker = black block with acid outline, like the icons */
+.sticker {
+  display: inline-block; background: var(--ink); color: var(--acid);
+  border: 8px solid var(--acid); border-radius: 6px 14px 4px 18px;
+  padding: .1em .35em .15em; box-shadow: 0 0 0 0 var(--acid);
+}
+
+/* HERO */
+.hero { overflow-x: clip; position: relative; min-height: 100svh; display: grid; place-items: center; padding: 6rem 1.25rem 5rem; }
+.hero__title { font-family: var(--display); font-weight: 900; font-size: clamp(2.4rem, 8.5vw, 7rem); line-height: 1.02; margin: 0; text-align: center; letter-spacing: -.02em; position: relative; z-index: 2; }
+.hero__title .sticker:nth-child(1) { transform: rotate(-3deg); }
+.hero__title .sticker:nth-child(3) { transform: rotate(2deg); margin-top: .12em; }
+.hero__title .sticker:nth-child(5) { transform: rotate(-1.5deg); margin-top: .12em; background: var(--pink-soft); color: var(--ink); border-color: var(--pink); }
+.hero__lead { max-width: var(--measure); margin: 2.5rem auto 0; text-align: center; font-size: 1.25rem; position: relative; z-index: 2; background: var(--paper); }
+.float { position: absolute; width: clamp(90px, 13vw, 180px); z-index: 1; }
+.f0 { top: 4%; left: 5%; transform: rotate(-12deg); }
+.f1 { top: 6%; right: 6%; transform: rotate(10deg); }
+.f2 { bottom: 6%; left: 8%; transform: rotate(8deg); }
+.f3 { bottom: 10%; right: 4%; transform: rotate(-8deg); }
+.f4 { top: 42%; right: 1%; transform: rotate(14deg); width: clamp(70px, 8vw, 120px); }
+@media (max-width: 700px) { .f4, .f2 { display: none; } .hero { padding-top: 8rem; } }
+.scroll-hint { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); font-family: var(--display); font-size: .85rem; z-index: 2; white-space: nowrap; }
+
+/* EPIGRAPH */
+.epigraph { background: var(--ink); color: var(--paper); padding: 5rem 1.25rem; border-top: 10px solid var(--acid); border-bottom: 10px solid var(--acid); }
+.epigraph blockquote { max-width: var(--measure); margin: 0 auto; font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 2.6vw, 1.7rem); line-height: 1.45; }
+.epigraph blockquote em { color: var(--acid); font-style: normal; }
+.epigraph cite { display: block; margin-top: 1.5rem; font-family: var(--body); font-style: normal; font-size: 1rem; color: var(--pink-soft); }
+
+/* TIPS */
+.tips { max-width: 72rem; margin: 0 auto; padding: 5rem 1.25rem 2rem; }
+.tip { display: grid; grid-template-columns: minmax(160px, 320px) 1fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: 3.5rem 0; }
+.tip--right { grid-template-columns: 1fr minmax(160px, 320px); }
+.tip--right .tip__art { order: 2; }
+.tip__art svg { width: 100%; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.tip--left .tip__art svg { transform: rotate(-4deg); }
+.tip--right .tip__art svg { transform: rotate(4deg); }
+.tip:hover .tip__art svg { transform: rotate(0deg) scale(1.06); }
+.tip__text { max-width: var(--measure); }
+.tip__num { margin: 0 0 .6rem; font-weight: 600; color: var(--pink); }
+.tip h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.6vw, 2.8rem); line-height: 1.08; margin: 0 0 1.2rem; letter-spacing: -.015em; }
+.tip__note { margin-top: 1.4rem; padding: .9rem 1.1rem; background: var(--acid); border-radius: 4px 12px 6px 14px; font-weight: 500; transform: rotate(-.6deg); }
+@media (max-width: 760px) {
+  .tip, .tip--right { grid-template-columns: 1fr; padding: 2.5rem 0; }
+  .tip--right .tip__art { order: 0; }
+  .tip__art { width: 58%; max-width: 240px; }
+}
+
+/* EXCUSE GENERATOR */
+.excuse { padding: 5rem 1.25rem 6rem; overflow-x: clip; }
+.excuse__box { max-width: 46rem; margin: 0 auto; background: var(--ink); color: var(--paper); border: 12px solid var(--acid); border-radius: 10px 26px 8px 30px; padding: clamp(1.75rem, 5vw, 3.5rem); position: relative; transform: rotate(-1deg); }
+.excuse__box > svg { position: absolute; width: clamp(110px, 18vw, 170px); top: -70px; right: -30px; transform: rotate(12deg); }
+.excuse h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.1; margin: 0 0 .8rem; color: var(--acid); max-width: 20ch; }
+.excuse__out { min-height: 4.2em; margin: 1.8rem 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.35; }
+.excuse button { font: 800 1.05rem var(--display); background: var(--pink-soft); color: var(--ink); border: 6px solid var(--pink); border-radius: 6px 16px 6px 18px; padding: .8rem 1.4rem; cursor: pointer; transition: transform .15s; }
+.excuse button:hover { transform: rotate(-2deg) scale(1.04); }
+.excuse button:active { transform: scale(.96); }
+
+/* FOOTER */
+footer { background: var(--acid); padding: 3rem 1.25rem; }
+footer p { max-width: var(--measure); margin: 0 auto; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="float f0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true"><g transform="rotate(-6 128 128)">
+<path d="M96 22 L152 18 L158 34 L164 58 L168 104 L86 108 L88 60 L92 36 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M66 104 L186 96 L192 226 L62 232 L66 170 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M104 40 L146 38" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 60 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 78 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M124 88 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0" fill="none" stroke="#C8FF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(110 140) rotate(-8) scale(1.1)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M146 148 L176 144 L176 160 L150 162 Z" fill="#C8FF00"/>
+<path d="M156 164 L166 163 L168 184 L162 196 L156 186 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M84 208 L170 202" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg></div><div class="float f1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M92 58 C82 46 102 38 92 24 M122 56 C112 42 134 36 122 18 M152 58 C142 46 162 38 152 26" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 106 C230 98 228 186 172 180 L172 160 C204 162 204 124 172 128 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M52 78 L178 72 L180 204 C136 224 92 222 58 208 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M78 110 L86 90 L98 104 L112 84 L126 104 L138 90 L146 110 Z" fill="#C8FF00"/>
+<path d="M88 126 L70 126 L70 166 L82 166 C96 164 96 144 82 144 L70 144" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 126 C98 126 98 166 112 166 C126 166 126 126 112 126 Z" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144 128 C132 124 130 168 146 166" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 130 C152 126 150 168 166 166" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 76 L166 75 L165 96 L160 106 L154 96 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M64 84 L68.5 98 L73 84 Z" fill="#FFFFFF"/>
+</svg></div><div class="float f2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M72 100 L80 30 L178 24 L184 98 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M98 50 L160 46 M98 70 L150 66" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 96 L224 88 L230 176 L26 186 L30 140 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(84 128) rotate(8) scale(1.0)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(168 124) rotate(-170) scale(1.0)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M60 164 L196 158" fill="none" stroke="#C8FF00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 166 L188 160 L190 214 L170 206 L160 232 L132 210 L104 236 L94 210 L74 220 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M92 182 L166 178 M96 196 L144 194" fill="none" stroke="#FF1F8E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 176 L210.5 190 L215 176 Z" fill="#FFFFFF"/>
+</svg></div><div class="float f3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M24 172 L228 160 L232 190 L26 200 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M22 132 L60 126 L62 178 L24 182 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M196 128 C226 136 236 160 240 184 L230 196 L224 184 L212 192 C210 170 196 156 186 146 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M26 118 L188 88 L220 100 L216 132 L186 134 L44 150 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(120 116) rotate(-10) scale(1.15)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M176 132 L181.0 148 L186 132 Z" fill="#FFFFFF"/><path d="M196 130 L200.5 144 L205 130 Z" fill="#FFFFFF"/>
+<path d="M40 186 L210 176" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 108 L56 96 M74 104 L72 92 M88 102 L88 90" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div><div class="float f4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<g transform="rotate(4 128 140)">
+<path d="M44 58 L212 50 L218 226 L52 232 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M52 92 L212 86" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 36 L84 70 M128 34 L128 68 M172 32 L172 66" fill="none" stroke="#C8FF00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 112 L94 132 M94 112 L74 132" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 110 L138 130 M138 110 L118 130" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 108 L182 128 M182 108 L162 128" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 154 L94 174 M94 154 L74 174" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 152 L138 172 M138 152 L118 172" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 150 L182 170 M182 150 L162 170" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 194 L94 214 M94 194 L74 214" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 192 L138 212 M138 192 L118 212" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 188 L192 184 L194 214 L178 208 L172 226 L164 208 L154 214 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+</g></svg></div>
+  <div>
+    <h1 class="hero__title">
+      <span class="sticker">Как правильно</span><br>
+      <span class="sticker">прогуливать</span><br>
+      <span class="sticker">работу</span>
+    </h1>
+    <p class="hero__lead">Прогул — это не отсутствие на работе. Это присутствие на ней без малейших последствий для работы. Десять вредных советов для тех, кто пришёл в офис, но не до конца.</p>
+  </div>
+  <a class="scroll-hint" href="#start">листайте вниз, это тоже работа</a>
+</header>
+
+<div class="epigraph" id="start">
+  <blockquote>
+    Если утром на планёрке<br>
+    Вас спросили про отчёт,<br>
+    Не краснейте, не молчите,<br>
+    Не глядите в потолок.<br>
+    Громко скажите: <em>«Синхронимся»</em> —<br>
+    И никто не разберёт.
+    <cite>по мотивам «Вредных советов» Григория Остера</cite>
+  </blockquote>
+</div>
+
+<main class="tips">
+
+<section class="tip tip--left">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true"><g transform="rotate(-6 128 128)">
+<path d="M96 22 L152 18 L158 34 L164 58 L168 104 L86 108 L88 60 L92 36 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M66 104 L186 96 L192 226 L62 232 L66 170 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M104 40 L146 38" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 60 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 78 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M124 88 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0" fill="none" stroke="#C8FF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(110 140) rotate(-8) scale(1.1)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M146 148 L176 144 L176 160 L150 162 Z" fill="#C8FF00"/>
+<path d="M156 164 L166 163 L168 184 L162 196 L156 186 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M84 208 L170 202" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №1</p>
+    <h2>Кулер — ваш второй кабинет</h2>
+    <p>Стакан воды выпивается за двадцать секунд. Ваша задача — растянуть это на сорок минут. Наливайте по половине стакана: так у вас всегда будет законный повод вернуться. Если у кулера пусто, стойте с лицом человека, который ждёт важного звонка.</p>
+    <p class="tip__note">Бутыль меняют раз в неделю. Будьте рядом — это и есть тимбилдинг.</p>
+  </div>
+</section>
+<section class="tip tip--right">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M128 22 L60 94 M128 22 L200 88" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="22" r="9" fill="#FF1F8E"/>
+<g transform="rotate(5 128 136)">
+<path d="M38 96 L176 86 L184 96 L196 90 L204 100 L218 98 L222 176 L46 188 L42 140 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M72 116 C56 116 56 160 72 160 C88 160 88 116 72 116 Z" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 116 L98 116 L98 160 L110 160 C124 158 124 136 110 136 L98 136" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 116 L132 116 L132 160 L150 160 M132 138 L146 138" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158 168 L158 158 L196 156 L196 166 M164 158 L170 118 L186 118 L190 157" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 180 L57.5 196 L63 180 Z" fill="#FFFFFF"/><path d="M190 170 L195.0 184 L200 170 Z" fill="#FFFFFF"/>
+</g></svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №2</p>
+    <h2>Обед — понятие растяжимое</h2>
+    <p>Обед начинается в тот момент, когда вы о нём подумали, и заканчивается, когда кто-то спросил, где вы. Всё, что между, — законный перерыв, закреплённый в трудовом договоре вашего желудка.</p>
+    <p class="tip__note">Табличку «Обед» вешайте в 11:40. Снимайте в 15:10. Никто не помнит, во сколько вы её повесили.</p>
+  </div>
+</section>
+<section class="tip tip--left">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M48 40 L208 34 L210 152 L52 160 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(96 96) rotate(6) scale(1.3)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(162 92) rotate(-176) scale(1.3)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M118 146 L122.5 160 L127 146 Z" fill="#FFFFFF"/><path d="M134 145 L138.0 157 L142 145 Z" fill="#FFFFFF"/>
+<path d="M20 170 L232 160 L244 196 L12 206 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M104 186 L150 184" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 176 L64 175 M190 170 L212 169" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №3</p>
+    <h2>Ноутбук должен смотреть на людей</h2>
+    <p>Экран — это лицо сотрудника. Держите открытыми таблицу на сорок тысяч строк и терминал, по которому бежит что-нибудь зелёное. Никто не станет уточнять, чем вы заняты: это слишком страшно.</p>
+    <p class="tip__note">Если к вам подошли — вздохните и скажите «ну вот, опять не сходится».</p>
+  </div>
+</section>
+<section class="tip tip--right">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M72 100 L80 30 L178 24 L184 98 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M98 50 L160 46 M98 70 L150 66" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 96 L224 88 L230 176 L26 186 L30 140 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(84 128) rotate(8) scale(1.0)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(168 124) rotate(-170) scale(1.0)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M60 164 L196 158" fill="none" stroke="#C8FF00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 166 L188 160 L190 214 L170 206 L160 232 L132 210 L104 236 L94 210 L74 220 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M92 182 L166 178 M96 196 L144 194" fill="none" stroke="#FF1F8E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 176 L210.5 190 L215 176 Z" fill="#FFFFFF"/>
+</svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №4</p>
+    <h2>Принтер сломан всегда</h2>
+    <p>Лучшая задача — та, которую невозможно выполнить. Статус «жду, пока починят принтер» спокойно живёт до конца квартала, а если повезёт — до конца финансового года.</p>
+    <p class="tip__note">Не чините принтер сами. Вы разрушите экосистему.</p>
+  </div>
+</section>
+<section class="tip tip--left">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<g transform="rotate(4 128 140)">
+<path d="M44 58 L212 50 L218 226 L52 232 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M52 92 L212 86" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 36 L84 70 M128 34 L128 68 M172 32 L172 66" fill="none" stroke="#C8FF00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 112 L94 132 M94 112 L74 132" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 110 L138 130 M138 110 L118 130" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 108 L182 128 M182 108 L162 128" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 154 L94 174 M94 154 L74 174" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 152 L138 172 M138 152 L118 172" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 150 L182 170 M182 150 L162 170" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 194 L94 214 M94 194 L74 214" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 192 L138 212 M138 192 L118 212" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 188 L192 184 L194 214 L178 208 L172 226 L164 208 L154 214 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+</g></svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №5</p>
+    <h2>Встреча — высшая форма отсутствия</h2>
+    <p>Поставьте в календарь «Синк по синку» на два часа. Никого не приглашайте. Займите переговорку. Это единственное место в офисе, куда не заходят без стука и откуда не спрашивают, почему вас нет на месте.</p>
+    <p class="tip__note">Раз в месяц переносите встречу. Перенос — признак высокой загрузки.</p>
+  </div>
+</section>
+<section class="tip tip--right">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M78 20 L120 96 M180 20 L138 96" fill="none" stroke="#FF1F8E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-7 128 160)">
+<path d="M72 92 L186 86 L192 236 L78 240 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M112 82 L148 80 L150 100 L114 102 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M94 118 L164 114 L166 178 L96 182 Z" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 176 L110 142 L106 124 L122 138 L140 136 L154 120 L152 142 L154 172 Z" fill="#C8FF00"/>
+<path d="M118 150 L130 146 L126 156 Z" fill="#FF1F8E"/>
+<path d="M100 204 L162 200 M100 220 L140 218" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №6</p>
+    <h2>Человек с папкой идёт по делу</h2>
+    <p>Пропуск на шее и папка под мышкой делают из вас занятого человека. Две папки — вы идёте к директору. Ходите быстро, по диагонали этажа, иногда останавливаясь, чтобы посмотреть в телефон и нахмуриться.</p>
+    <p class="tip__note">Папка может быть пустой. Главное — чтобы она была толстой.</p>
+  </div>
+</section>
+<section class="tip tip--left">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M76 90 L86 22 L172 18 L180 88 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M104 40 L156 38 M104 58 L146 56" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 150 L78 150 L80 204 L72 194 L64 204 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="M96 150 L110 150 L112 222 L104 212 L96 222 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="M128 150 L142 150 L144 198 L136 188 L128 198 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="M160 150 L174 150 L176 216 L168 206 L160 216 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="M190 150 L204 150 L206 192 L198 182 L190 192 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M36 84 L220 78 L226 156 L32 162 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(86 112) rotate(10) scale(1.0)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(170 110) rotate(-168) scale(1.0)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M70 150 L75.0 166 L80 150 Z" fill="#FFFFFF"/><path d="M92 150 L96.0 162 L100 150 Z" fill="#FFFFFF"/><path d="M160 148 L164.5 162 L169 148 Z" fill="#FFFFFF"/><path d="M186 147 L191.0 163 L196 147 Z" fill="#FFFFFF"/>
+<path d="M60 140 L200 136" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №7</p>
+    <h2>Оставляйте бумажный след</h2>
+    <p>Раз в день демонстративно уничтожайте что-нибудь в шредере. Коллеги решат, что у вас конфиденциальный проект, и перестанут задавать вопросы. Черновик списка покупок подойдёт идеально.</p>
+    <p class="tip__note">Шум шредера — лучший саундтрек к фразе «не могу говорить, тут NDA».</p>
+  </div>
+</section>
+<section class="tip tip--right">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M118 150 L84 60 L64 30 L108 70 L128 132 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M130 146 L150 50 L186 16 L172 78 L142 148 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M92 72 L100 92 M156 68 L152 90" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-5 128 190)">
+<path d="M60 146 L196 138 L180 234 L78 238 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(112 186) rotate(-6) scale(1.1)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M150 170 L146 190 M162 168 L160 188" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 150 L97.0 166 L102 150 Z" fill="#FFFFFF"/>
+</g>
+<path d="M150 146 C186 118 222 128 240 170 L218 166 L214 186 C200 158 182 152 162 160 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+</svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №8</p>
+    <h2>Полейте фикус</h2>
+    <p>Ответственность за общее растение даёт право подходить к окну каждые полчаса. Фикус, возможно, этого не переживёт. Зато переживёте вы — а это ключевой KPI.</p>
+    <p class="tip__note">Если фикус засох, скажите, что это новый сорт. Засухоустойчивый.</p>
+  </div>
+</section>
+<section class="tip tip--left">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M92 58 C82 46 102 38 92 24 M122 56 C112 42 134 36 122 18 M152 58 C142 46 162 38 152 26" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 106 C230 98 228 186 172 180 L172 160 C204 162 204 124 172 128 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M52 78 L178 72 L180 204 C136 224 92 222 58 208 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M78 110 L86 90 L98 104 L112 84 L126 104 L138 90 L146 110 Z" fill="#C8FF00"/>
+<path d="M88 126 L70 126 L70 166 L82 166 C96 164 96 144 82 144 L70 144" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 126 C98 126 98 166 112 166 C126 166 126 126 112 126 Z" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144 128 C132 124 130 168 146 166" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 130 C152 126 150 168 166 166" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 76 L166 75 L165 96 L160 106 L154 96 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M64 84 L68.5 98 L73 84 Z" fill="#FFFFFF"/>
+</svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №9</p>
+    <h2>Главное правило разведки</h2>
+    <p>Прежде чем прогуливать, найдите кружку «Босс». Стоит на столе и тёплая — работаем. Холодная — можно расслабиться. Кружки нет вовсе — значит, начальство прогуливает само, и вы просто часть команды.</p>
+    <p class="tip__note">Никогда не пейте из этой кружки. Никогда.</p>
+  </div>
+</section>
+<section class="tip tip--right">
+  <div class="tip__art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M40 70 L34 24 L78 46 C110 34 146 34 178 46 L222 22 L216 72 C236 104 232 170 196 204 C160 236 96 236 60 204 C26 172 20 104 40 70 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M128 60 L128 76 M196 132 L180 132 M128 204 L128 188 M60 136 L76 136" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 132 L124 88" fill="none" stroke="#C8FF00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 132 L130 178" fill="none" stroke="#C8FF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="132" r="9" fill="#FF1F8E"/>
+<path d="M84 76 L92 90 M170 74 L162 88" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146 206 L150.5 220 L155 206 Z" fill="#FFFFFF"/>
+</svg></div>
+  <div class="tip__text">
+    <p class="tip__num">Вредный совет №10</p>
+    <h2>17:59 — самая продуктивная минута</h2>
+    <p>За последнюю минуту рабочего дня нужно успеть ответить всем, кто писал вам с утра: «Посмотрю завтра первым делом». Это создаёт ощущение трудового подвига и надёжно переносит всё на завтра.</p>
+    <p class="tip__note">В 18:00 закройте ноутбук с таким звуком, будто закрыли сделку.</p>
+  </div>
+</section>
+</main>
+
+<section class="excuse" aria-labelledby="excuse-title">
+  <div class="excuse__box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 292 292" class="icon" aria-hidden="true">
+<path d="M24 172 L228 160 L232 190 L26 200 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M22 132 L60 126 L62 178 L24 182 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M196 128 C226 136 236 160 240 184 L230 196 L224 184 L212 192 C210 170 196 156 186 146 Z" fill="#F5A3C7" stroke="#FF1F8E" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M26 118 L188 88 L220 100 L216 132 L186 134 L44 150 Z" fill="#000000" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(120 116) rotate(-10) scale(1.15)"><path d="M-20 4 L-6 -14 L22 -8 L14 10 Z" fill="#C8FF00"/><path d="M-6 -2 L12 -4" stroke="#000000" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M176 132 L181.0 148 L186 132 Z" fill="#FFFFFF"/><path d="M196 130 L200.5 144 L205 130 Z" fill="#FFFFFF"/>
+<path d="M40 186 L210 176" fill="none" stroke="#C8FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 108 L56 96 M74 104 L72 92 M88 102 L88 90" fill="none" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+    <h2 id="excuse-title">Где вы были последние два часа?</h2>
+    <p>Если все советы не сработали и вас всё-таки спросили — нажмите кнопку.</p>
+    <p class="excuse__out" id="excuse-out" aria-live="polite">…</p>
+    <button type="button" id="excuse-btn">Выдать отмазку</button>
+  </div>
+</section>
+
+<footer>
+  <p>Все советы на этой странице — вредные. Авторы не отвечают за выговоры, лишения премий и внезапные повышения до руководителя, который всё это давно знает, потому что сам так делал.</p>
+</footer>
+
+<script>
+(() => {
+  const excuses = ["Был на созвоне, у меня не включалась камера.", "Искал свободную переговорку для синка.", "Ждал ответа от смежников.", "Чинил принтер. Не починил.", "Пил воду — это важно для продуктивности.", "Согласовывал согласование.", "У меня обновлялся ноутбук. Сорок минут. Сам в шоке.", "Поливал фикус, он в плохом состоянии.", "Был в другом корпусе. Да, у нас есть другой корпус.", "Разбирался с доступами в систему.", "Вынашивал стратегию.", "Уточнял у бухгалтерии. Они тоже не знают.", "Относил документы на подпись. Подписывающего не было.", "Проходил обязательный курс по тайм-менеджменту."];
+  const out = document.getElementById("excuse-out");
+  const btn = document.getElementById("excuse-btn");
+  let last = -1;
+  btn.addEventListener("click", () => {
+    let i;
+    do { i = Math.floor(Math.random() * excuses.length); } while (i === last && excuses.length > 1);
+    last = i;
+    out.textContent = excuses[i];
+    btn.textContent = "Ещё одну";
+  });
+})();
+</script>
+</body>
+</html>
